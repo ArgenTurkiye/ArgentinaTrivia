@@ -1650,22 +1650,9 @@ function scheduleMusicLoop(notes, waveType, gainNode) {
   playLoop();
 }
 
+
 function startBackgroundMusic() {
-  if (bgTimers.length) return;          // already running
-  const ctx = getAudioCtx();
-
-  // Melody — square wave (classic 8-bit)
-  const melGain = ctx.createGain();
-  melGain.gain.value = 0.55;
-  melGain.connect(bgGainNode);
-
-  // Bass — triangle wave (warmer, lower)
-  const bassGain = ctx.createGain();
-  bassGain.gain.value = 0.45;
-  bassGain.connect(bgGainNode);
-
-  scheduleMusicLoop(MELODY_NOTES, 'square',   melGain);
-  scheduleMusicLoop(BASS_NOTES,   'triangle', bassGain);
+  return;
 }
 
 function stopBackgroundMusic() {
